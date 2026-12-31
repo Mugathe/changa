@@ -30,6 +30,8 @@ object Prefs {
 
     fun svcOn(c: Context) = sp(c).getBoolean("svc", false)
     fun setSvc(c: Context, on: Boolean) = sp(c).edit().putBoolean("svc", on).apply()
+    fun linked(c: Context, collectionId: String) = sp(c).getBoolean("linked:$collectionId", false)
+    fun setLinked(c: Context, collectionId: String) = sp(c).edit().putBoolean("linked:$collectionId", true).apply()
     fun lastSmsId(c: Context) = sp(c).getLong("lastId", 0L)
     fun setLastSmsId(c: Context, v: Long) = sp(c).edit().putLong("lastId", v).apply()
     fun lastBroadcast(c: Context) = sp(c).getLong("lastBc", 0L)
