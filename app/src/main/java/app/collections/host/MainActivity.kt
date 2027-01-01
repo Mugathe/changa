@@ -75,6 +75,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable fun Main(vm: Vm) {
     val p = pal()
+    val ctx = LocalContext.current
     val owner = LocalLifecycleOwner.current
     LaunchedEffect(vm.col?.theme) { vm.col?.let { Prefs.sp(ctx).edit().putString("theme", it.theme).apply() } }
     LaunchedEffect(vm.signedIn) {
