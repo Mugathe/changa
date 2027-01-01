@@ -1,0 +1,42 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.2'
+
+      - name: Build debug APK
+        run: gradle :app:assembleDebug --stacktrace -PSERVER_URL="${{ vars.SERVER_URL || 'https://provided-unbutton-identity.ngrok-free.dev' }}"
+
+      - name: Name the APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk collections-host.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: collections-host-apk
+          path: collections-host.apk
+
+      - name: Publish a release (only for version tags such as v1.0)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: collections-host.apk
