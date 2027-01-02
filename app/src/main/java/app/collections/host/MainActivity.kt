@@ -58,9 +58,9 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Composable fun Main(vm: Vm) {
-    val ctx = LocalContext.current
+@Composable fun Root(vm: Vm) {
     val p = pal()
+    val ctx = LocalContext.current
     LaunchedEffect(vm.toast) { vm.toast?.let { Toast.makeText(ctx, it, Toast.LENGTH_SHORT).show(); vm.toast = null } }
     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(p.bg))) { var relay by remember { mutableStateOf(Prefs.sp(ctx).getBoolean("relay", false)) }
         if (relay) RelayScreen { relay = false } else if (!vm.signedIn) {
@@ -74,6 +74,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable fun Main(vm: Vm) {
+    val ctx = LocalContext.current
     val p = pal()
     val owner = LocalLifecycleOwner.current
     LaunchedEffect(vm.col?.theme) { vm.col?.let { Prefs.sp(ctx).edit().putString("theme", it.theme).apply() } }
