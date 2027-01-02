@@ -58,9 +58,9 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Composable fun Root(vm: Vm) {
-    val p = pal()
+@Composable fun Main(vm: Vm) {
     val ctx = LocalContext.current
+    val p = pal()
     LaunchedEffect(vm.toast) { vm.toast?.let { Toast.makeText(ctx, it, Toast.LENGTH_SHORT).show(); vm.toast = null } }
     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(p.bg))) { var relay by remember { mutableStateOf(Prefs.sp(ctx).getBoolean("relay", false)) }
         if (relay) RelayScreen { relay = false } else if (!vm.signedIn) {
